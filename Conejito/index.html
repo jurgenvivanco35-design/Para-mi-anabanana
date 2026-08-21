@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Para ti 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  /* ============================================================
+     🐰 CONFIGURA AQUÍ LA IMAGEN DEL CONEJITO (opcional)
+     Si dejas esta variable vacía, se usará un conejito dibujado
+     con CSS que ya funciona perfecto sin necesidad de imagen.
+     Si quieres usar tu propia imagen, pega el link entre las comillas:
+     ej: --conejo-url: url('https://miimagen.com/conejito.png');
+  ============================================================ */
+  :root{
+    --conejo-url: '';
+
+    --rosa-fondo: #ffe7ee;
+    --crema: #fff8f2;
+    --rosa-suave: #ffd3e0;
+    --rosa-medio: #f2a4bd;
+    --rosa-fuerte: #e0698f;
+    --vino: #7a3b52;
+    --dorado: #f0c9a0;
+    --blanco-calido: #fffaf5;
+    --sombra: rgba(122, 59, 82, 0.25);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html,body{
+    height:100%;
+    overflow-x:hidden;
+  }
+
+  body{
+    font-family:'Quicksand', sans-serif;
+    background:
+      radial-gradient(circle at 20% 20%, #ffeef3 0%, transparent 45%),
+      radial-gradient(circle at 80% 15%, #fff2e6 0%, transparent 40%),
+      radial-gradient(circle at 50% 90%, #ffe0ea 0%, transparent 50%),
+      linear-gradient(160deg, var(--crema), var(--rosa-fondo));
+    color: var(--vino);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    padding: 20px;
+  }
+
+  /* ---------- Partículas flotantes ---------- */
+  #particulas{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+  }
+  .particula{
+    position:absolute;
+    top:-10%;
+    font-size:18px;
+    opacity:0.75;
+    animation: caer linear infinite;
+    filter: drop-shadow(0 2px 3px rgba(122,59,82,0.15));
+  }
+  @keyframes caer{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.8; }
+    100%{ transform: translateY(110vh) translateX(20px) rotate(360deg); opacity:0; }
+  }
+
+  /* ---------- Escena principal ---------- */
+  #escena{
+    position:relative;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
+  }
+
+  #escena.oculta{
+    opacity:0;
+    transform: scale(0.9);
+    filter: blur(6px);
+    pointer-events:none;
+  }
+
+  .halo{
+    position:absolute;
+    width:340px;
+    height:340px;
+    border-radius:50%;
+    background: radial-gradient(circle, rgba(255,214,229,0.9) 0%, rgba(255,214,229,0) 70%);
+    filter: blur(4px);
+    top:-10px;
+    z-index:-1;
+    animation: brillarHalo 4s ease-in-out infinite;
+  }
+  @keyframes brillarHalo{
+    0%,100%{ transform: scale(1); opacity:0.8; }
+    50%{ transform: scale(1.08); opacity:1; }
+  }
+
+  /* ---------- Conejito ---------- */
+  .conejo-wrap{
+    position:relative;
+    width:220px;
+    height:230px;
+    animation: balanceo 3.5s ease-in-out infinite;
+  }
+  @keyframes balanceo{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-8px) rotate(-1.5deg); }
+  }
+
+  .conejo-img{
+    position:absolute;
+    inset:0;
+    background-image: var(--conejo-url);
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+  }
+
+  /* Conejito dibujado con CSS (se usa si no se define --conejo-url) */
+  .conejo-css{ position:absolute; inset:0; }
+  .oreja{
+    position:absolute;
+    width:34px; height:95px;
+    background: linear-gradient(180deg, #ffffff, #ffe3ec);
+    border-radius: 50% 50% 45% 45%;
+    border: 2px solid #f3c1d3;
+    top:-55px;
+  }
+  .oreja::after{
+    content:'';
+    position:absolute;
+    width:16px; height:65px;
+    background: #ffc4d6;
+    border-radius:50%;
+    top:14px; left:9px;
+  }
+  .oreja.izq{ left:52px; transform: rotate(-12deg); }
+  .oreja.der{ right:52px; transform: rotate(12deg); }
+
+  .cabeza{
+    position:absolute;
+    width:150px; height:130px;
+    left:35px; top:20px;
+    background: linear-gradient(180deg, #ffffff, #fff0f5);
+    border-radius: 50% 50% 48% 48%;
+    border: 2px solid #f3c1d3;
+    box-shadow: 0 10px 25px var(--sombra);
+  }
+  .mejilla{
+    position:absolute;
+    width:26px; height:16px;
+    background: #ffb3c6;
+    border-radius:50%;
+    opacity:0.6;
+    top:78px;
+  }
+  .mejilla.izq{ left:14px; }
+  .mejilla.der{ right:14px; }
+
+  .ojo{
+    position:absolute;
+    width:9px; height:12px;
+    background: var(--vino);
+    border-radius:50%;
+    top:55px;
+    animation: parpadeo 4.5s infinite;
+  }
+  .ojo.izq{ left:50px; }
+  .ojo.der{ right:50px; }
+  @keyframes parpadeo{
+    0%,94%,100%{ transform: scaleY(1); }
+    97%{ transform: scaleY(0.1); }
+  }
+
+  .nariz{
+    position:absolute;
+    width:8px; height:6px;
+    background: #e8849c;
+    border-radius:50%;
+    top:72px; left:71px;
+  }
+
+  .cuerpo{
+    position:absolute;
+    width:170px; height:110px;
+    left:25px; top:120px;
+    background: linear-gradient(180deg, #fff5f8, #ffe3ec);
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    border: 2px solid #f3c1d3;
+    box-shadow: 0 12px 20px var(--sombra);
+  }
+
+  .patita{
+    position:absolute;
+    width:38px; height:28px;
+    background: #ffffff;
+    border: 2px solid #f3c1d3;
+    border-radius:50%;
+    bottom:-8px;
+  }
+  .patita.izq{ left:20px; }
+  .patita.der{ right:20px; }
+
+  .brazo{
+    position:absolute;
+    width:24px; height:40px;
+    background: #ffffff;
+    border: 2px solid #f3c1d3;
+    border-radius:40% 40% 50% 50%;
+    top:135px;
+    z-index:3;
+  }
+  .brazo.der{
+    right:8px;
+    transform-origin: top center;
+    animation: sujetar 3.5s ease-in-out infinite;
+  }
+  @keyframes sujetar{
+    0%,100%{ transform: rotate(6deg); }
+    50%{ transform: rotate(0deg); }
+  }
+
+  /* ---------- Sobre / carta pequeña ---------- */
+  .sobre-contenedor{
+    position:absolute;
+    right:-6px;
+    top:150px;
+    z-index:5;
+    cursor:pointer;
+    transform: rotate(-8deg);
+  }
+
+  .sobre{
+    position:relative;
+    width:64px;
+    height:46px;
+    background: linear-gradient(160deg, #fff8f2, #ffe9ee);
+    border: 2px solid var(--rosa-medio);
+    border-radius:4px;
+    box-shadow: 0 6px 14px var(--sombra);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: brilloSobre 2.6s ease-in-out infinite;
+  }
+
+  .sobre-contenedor:hover .sobre{
+    transform: translateY(-6px) scale(1.06);
+    box-shadow: 0 12px 22px var(--sombra);
+  }
+
+  .sobre::before{
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:0; height:0;
+    border-left: 32px solid transparent;
+    border-right: 32px solid transparent;
+    border-top: 22px solid #ffd6e2;
+  }
+
+  .corazon-sello{
+    position:absolute;
+    left:50%; top:60%;
+    transform: translate(-50%,-50%);
+    font-size:14px;
+    z-index:2;
+  }
+
+  @keyframes brilloSobre{
+    0%,100%{ filter: drop-shadow(0 0 0px rgba(255,255,255,0)); }
+    50%{ filter: drop-shadow(0 0 10px rgba(255,220,230,0.9)); }
+  }
+
+  /* ---------- Textos de la escena ---------- */
+  .texto-especial{
+    margin-top: 26px;
+    font-size: 1.15rem;
+    color: var(--vino);
+    font-weight:600;
+    letter-spacing: 0.2px;
+  }
+
+  .texto-clic{
+    margin-top:10px;
+    font-size:0.9rem;
+    color: var(--rosa-fuerte);
+    font-weight:500;
+    animation: pulso 2s ease-in-out infinite;
+  }
+  @keyframes pulso{
+    0%,100%{ opacity:0.65; }
+    50%{ opacity:1; }
+  }
+
+  /* ============================================================
+     💌 CARTA GRANDE
+  ============================================================ */
+  #fondo-oscuro{
+    position:fixed;
+    inset:0;
+    background: rgba(90,45,60,0.35);
+    backdrop-filter: blur(2px);
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.6s ease;
+    z-index:10;
+  }
+  #fondo-oscuro.activo{
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  #carta-grande{
+    position:fixed;
+    top:50%; left:50%;
+    width:min(460px, 90vw);
+    height:min(600px, 85vh);
+    display:flex;
+    flex-direction:column;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(255,211,224,0.35) 0%, transparent 40%),
+      radial-gradient(circle at 90% 95%, rgba(240,201,160,0.3) 0%, transparent 45%),
+      var(--blanco-calido);
+    border-radius:6px;
+    padding: 40px 40px 30px;
+    box-shadow: 0 30px 70px rgba(90,45,60,0.4), 0 0 0 1px rgba(240,201,160,0.5);
+    transform: translate(-50%, -45%) scale(0.4) rotateX(20deg);
+    opacity:0;
+    pointer-events:none;
+    transition: transform 0.7s cubic-bezier(.2,.9,.25,1.15), opacity 0.5s ease;
+    z-index:11;
+  }
+
+  .carta-scroll{
+    overflow-y:auto;
+    flex:1 1 auto;
+    min-height:0;
+    padding-right:10px;
+    margin-right:-10px;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+  }
+  .carta-scroll::-webkit-scrollbar{ width:5px; }
+  .carta-scroll::-webkit-scrollbar-thumb{ background: var(--rosa-suave); border-radius:10px; }
+  #carta-grande.activa{
+    transform: translate(-50%, -50%) scale(1) rotateX(0deg);
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  #carta-grande::before{
+    content:'';
+    position:absolute;
+    inset:9px;
+    border: 1px solid var(--dorado);
+    pointer-events:none;
+  }
+  #carta-grande::after{
+    content:'';
+    position:absolute;
+    inset:13px;
+    border: 1px solid var(--rosa-suave);
+    pointer-events:none;
+  }
+
+  /* Esquinas ornamentales */
+  .esquina{
+    position:absolute;
+    width:26px; height:26px;
+    border: 2px solid var(--rosa-medio);
+    opacity:0.75;
+    z-index:2;
+  }
+  .esquina.sup-izq{ top:6px; left:6px; border-right:none; border-bottom:none; }
+  .esquina.sup-der{ top:6px; right:6px; border-left:none; border-bottom:none; }
+  .esquina.inf-izq{ bottom:6px; left:6px; border-right:none; border-top:none; }
+  .esquina.inf-der{ bottom:6px; right:6px; border-left:none; border-top:none; }
+
+  .cerrar-carta{
+    position:absolute;
+    top:14px; right:18px;
+    background:none;
+    border:none;
+    font-size:1.3rem;
+    color: var(--rosa-medio);
+    cursor:pointer;
+    line-height:1;
+    z-index:3;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+  .cerrar-carta:hover{
+    color: var(--rosa-fuerte);
+    transform: scale(1.15) rotate(90deg);
+  }
+
+  .decoracion-corazones{
+    font-size:0.75rem;
+    color: var(--dorado);
+    letter-spacing:8px;
+    margin-bottom:6px;
+    text-align:center;
+  }
+
+  .eyebrow-carta{
+    text-align:center;
+    font-size:0.68rem;
+    letter-spacing:3.5px;
+    text-transform:uppercase;
+    color: var(--rosa-medio);
+    font-weight:600;
+    margin-bottom:8px;
+  }
+
+  .titulo-carta{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size: 2.1rem;
+    color: var(--rosa-fuerte);
+    text-align:center;
+    margin-bottom:6px;
+  }
+
+  .divisor-carta{
+    width:70px;
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+    margin: 12px auto 18px;
+    flex-shrink:0;
+    position:relative;
+  }
+  .divisor-carta::after{
+    content:'❀';
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    background: var(--blanco-calido);
+    padding:0 8px;
+    color: var(--rosa-medio);
+    font-size:0.85rem;
+  }
+
+  .cuerpo-carta{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.18rem;
+    line-height:1.85;
+    color: var(--vino);
+    text-align:left;
+    white-space:pre-line;
+  }
+
+  .cuerpo-carta::first-letter{
+    font-size: 2.6rem;
+    font-weight:600;
+    color: var(--rosa-fuerte);
+    float:left;
+    line-height:0.8;
+    margin: 8px 6px 0 0;
+    font-style:normal;
+  }
+
+  .firma-carta{
+    margin-top:26px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.25rem;
+    color: var(--rosa-fuerte);
+    text-align:right;
+  }
+
+  .sello-final{
+    text-align:center;
+    margin-top:18px;
+    font-size:1.4rem;
+    opacity:0.85;
+  }
+
+  /* Corazones flotando cuando la carta está abierta */
+  .corazon-flotante{
+    position:fixed;
+    bottom:-5%;
+    font-size: 20px;
+    z-index:9;
+    pointer-events:none;
+    animation: subirCorazon linear forwards;
+  }
+  @keyframes subirCorazon{
+    0%{ transform: translateY(0) scale(0.7); opacity:0; }
+    15%{ opacity:0.9; }
+    100%{ transform: translateY(-100vh) scale(1.1); opacity:0; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 480px){
+    .conejo-wrap{ width:180px; height:190px; transform-origin:center; }
+    .sobre-contenedor{ top:120px; right:-4px; }
+    .texto-especial{ font-size:1rem; padding:0 10px; }
+    #carta-grande{ padding: 30px 20px 26px; }
+    .titulo-carta{ font-size:1.4rem; }
+    .cuerpo-carta{ font-size:1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.2s !important; }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="particulas"></div>
+
+<div id="escena">
+  <div class="halo"></div>
+
+  <div class="conejo-wrap">
+    <div class="conejo-css" id="conejoCSS">
+      <div class="oreja izq"></div>
+      <div class="oreja der"></div>
+      <div class="cabeza">
+        <div class="mejilla izq"></div>
+        <div class="mejilla der"></div>
+        <div class="ojo izq"></div>
+        <div class="ojo der"></div>
+        <div class="nariz"></div>
+      </div>
+      <div class="cuerpo">
+        <div class="patita izq"></div>
+        <div class="patita der"></div>
+      </div>
+      <div class="brazo der"></div>
+    </div>
+
+    <!-- Si defines --conejo-url en el CSS, esta imagen se mostrará en lugar del dibujo -->
+    <div class="conejo-img"></div>
+
+    <div class="sobre-contenedor" id="sobre" onclick="abrirCarta()">
+      <div class="sobre">
+        <span class="corazon-sello">💗</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="texto-especial">Tengo algo muy especial para ti 💌</p>
+  <p class="texto-clic">Haz clic en la carta</p>
+</div>
+
+<div id="fondo-oscuro" onclick="cerrarCarta()"></div>
+
+<div id="carta-grande">
+  <span class="esquina sup-izq"></span>
+  <span class="esquina sup-der"></span>
+  <span class="esquina inf-izq"></span>
+  <span class="esquina inf-der"></span>
+  <button class="cerrar-carta" onclick="cerrarCarta()">✕</button>
+  <div class="decoracion-corazones">✦ ✧ ✦</div>
+  <div class="eyebrow-carta">Una carta para ti</div>
+  <div class="titulo-carta">Para mi anabanana💜</div>
+  <div class="divisor-carta"></div>
+  <div class="carta-scroll">
+    <div class="cuerpo-carta">Te amo.
+
+Mi vida:
+
+Quiero que sepas que eres una de las personas más especiales de mi vida, gracias por cada momento, cada sonrisa, cada abrazo y cada recuerdo que hemos creado juntos.
+
+sé que quizás las cosas han sido complicadas entre nosotros, pero mi amor por ti no hace más que crecer cada día
+quiero seguir compartiendo momentos contigo, creando recuerdos y caminando juntos, sin importar lo que venga.
+
+Te amo muchísimo.💜</div>
+    <div class="firma-carta">Con todo mi amor,<br>El bobo que te hace rabiar jiji</div>
+    <div class="sello-final">❀ ❀ ❀</div>
+  </div>
+</div>
+
+<script>
+
+  /* ---------- Partículas flotantes (corazones y pétalos) ---------- */
+  const simbolos = ['💗','🌸','✨','💕','🌷'];
+  const contenedorParticulas = document.getElementById('particulas');
+  const totalParticulas = 18;
+
+  for(let i=0;i<totalParticulas;i++){
+    const p = document.createElement('span');
+    p.classList.add('particula');
+    p.textContent = simbolos[Math.floor(Math.random()*simbolos.length)];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.fontSize = (14 + Math.random()*14) + 'px';
+    p.style.animationDuration = (7 + Math.random()*8) + 's';
+    p.style.animationDelay = (Math.random()*10) + 's';
+    contenedorParticulas.appendChild(p);
+  }
+
+  /* ---------- Abrir / cerrar carta ---------- */
+  const escena = document.getElementById('escena');
+  const fondoOscuro = document.getElementById('fondo-oscuro');
+  const cartaGrande = document.getElementById('carta-grande');
+  let corazonesInterval = null;
+
+  function abrirCarta(){
+    escena.classList.add('oculta');
+    fondoOscuro.classList.add('activo');
+    setTimeout(()=>{
+      cartaGrande.classList.add('activa');
+    }, 150);
+
+    corazonesInterval = setInterval(crearCorazonFlotante, 450);
+  }
+
+  function cerrarCarta(){
+    cartaGrande.classList.remove('activa');
+    fondoOscuro.classList.remove('activo');
+    escena.classList.remove('oculta');
+    clearInterval(corazonesInterval);
+  }
+
+  function crearCorazonFlotante(){
+    const c = document.createElement('span');
+    c.classList.add('corazon-flotante');
+    c.textContent = ['💗','❤️','💕','💖'][Math.floor(Math.random()*4)];
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.animationDuration = (4 + Math.random()*3) + 's';
+    document.body.appendChild(c);
+    setTimeout(()=> c.remove(), 7500);
+  }
+
+</script>
+
+</body>
+</html>
